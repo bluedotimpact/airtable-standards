@@ -77,18 +77,19 @@ _Organisation_ refers to the organisation adopting these standards (e.g. BlueDot
 </details></li></ul>
 
 - **Required:** Add a [Structured description](#structured-description) to the base guide:
+  - Recommended: Description
   - Required: Owner
   - Required if custom prefixes used in base: Prefixes
-  - Recommended: Description
   - Required: Last reviewed on
   - Optional: Consider deletion on
   - Example:
     ```
+    This base is for applications and evaluations for courses run by BlueDot Impact ourselves.
+
     Owner: alice@bluedot.org
     Prefixes:
     [a] Data directly from the applicant
     [e] Data from an evaluator
-    Description: This base is for applications and evaluations for courses run by BlueDot Impact ourselves.
     Last reviewed on: 2023-08-07
     ```
 - **Recommended:** If using field prefixes, try to make them obvious without having to look at the documentation. Try to be consistent with them across bases.
@@ -125,14 +126,15 @@ _Organisation_ refers to the organisation adopting these standards (e.g. BlueDot
 </details></li></ul>
 
 - **Required:** Add a [Structured description](#structured-description) to the table:
-  - <details><summary>Optional: Owner</summary><ul><li>This should be added if you are creating a table, and you are not the owner of the base.</li><li>Prefer to omit this if the same as the owner of the base, and it’s expected to be this way into the future. Why: reduces amount to have to migrate over and potential for things getting out of sync when transferring parent ownership.</li></ul></details>
   - Recommended: Description
+  - <details><summary>Optional: Owner</summary><ul><li>This should be added if you are creating a table, and you are not the owner of the base.</li><li>Prefer to omit this if the same as the owner of the base, and it’s expected to be this way into the future. Why: reduces amount to have to migrate over and potential for things getting out of sync when transferring parent ownership.</li></ul></details>
   - Required: Last reviewed on
   - Optional: Consider deletion on
   - Example:
     ```
+    Evaluations for the July 2023 AI Governance course, held for data analysis.
+
     Owner: alice@bluedot.org
-    Description: Evaluations for the July 2023 AI Governance course, held for data analysis.
     Last reviewed on: 2023-08-07
     Consider deletion on: 2023-10-01
     ```
@@ -141,14 +143,15 @@ _Organisation_ refers to the organisation adopting these standards (e.g. BlueDot
 
 - **Required:** The view that shows all fields without filters/grouping should be called ‘All’. There must not be a view called ‘All’ that is not this.
 - **Required (Optional for ‘All’ view):** Add a [structured description](#structured-description) to the view:
-  - Required: Owner
   - Recommended: Description
+  - Required: Owner
   - Required: Last reviewed on
   - Optional: Consider deletion on
   - Example:
     ```
+    Undergrad applicants who we’re most unsure about accepting to the AI governance course.
+
     Owner: alice@bluedot.org
-    Description: Undergrad applicants who we’re most unsure about accepting to the AI governance course.*
     Last reviewed on: 2023-08-07
     ```
 <ul><li><details>
@@ -185,15 +188,16 @@ _Organisation_ refers to the organisation adopting these standards (e.g. BlueDot
 - <details><summary><b>Recommended:</b> Use date-time fields rather than date fields where possible.</summary><ul><li>Why: This gives us more granular data, and using the same field types across the board makes it easier to transition automations etc. between fields. This is also often useful for figuring out how recently a dataset was updated (e.g. ‘sometime today’ vs ‘2 minutes ago’ is useful to know), as well as inferring properties of applications (e.g. two applications in the same minute = likely duplicate, two applications on the same day 20 hours apart = likely trying to add additional info)</li></ul></details>
 - <details><summary><b>Recommended:</b> Use a unique, human-usable primary key</summary><ul><li>How: If there isn’t one nice field that can be used as a primary key, consider using a formula field as the primary key. For example, you could concatenating fields to form something unique, or even include the Airtable record id in the primary key (however, to keep it human-usuable usually don’t *just* use the record id).</li><li>Why: This makes it easier to find and distinguish records in surfaces where only the primary key is presented (e.g. interfaces, linked records), reducing the chance of errors due to selecting the wrong item. It also makes building automations that join things on primary keys more reliable, especially syncs across bases.</li></ul></details>
 - **Recommended:** Add a [structured description](#structured-description) to the field:
-  - <details><summary>Optional: Owner</summary><ul><li>This should be added if you are creating a field, and you are not the owner of the table.</li><li>Prefer to omit this if the same as the owner of the base, and it’s expected to be this way into the future. Why: reduces amount to have to migrate over and potential for things getting out of sync when transferring parent ownership.</li></ul></details>
   - Recommended: Description
+  - <details><summary>Optional: Owner</summary><ul><li>This should be added if you are creating a field, and you are not the owner of the table.</li><li>Prefer to omit this if the same as the owner of the base, and it’s expected to be this way into the future. Why: reduces amount to have to migrate over and potential for things getting out of sync when transferring parent ownership.</li></ul></details>
   - Recommended: Last reviewed on
   - Optional: Consider deletion on
-  - If indefinite, prefer explicitly entering ‘Forever’
+  - If indefinite, prefer explicitly entering ‘Never’
   - Example:
     ```
+    Whether the applicant is okay with us sharing their data with our partners to offer them further study opportunities and jobs.
+
     Owner: alice@bluedot.org
-    Description: Whether the applicant is okay with us sharing their data with our partners to offer them further study opportunities and jobs.
     Last reviewed on: 2023-08-07
     ```
 - <details><summary><b>Recommended:</b> Avoid pulling many lookup fields from another table. Try to use link fields instead. If you need to see all this information at the same time, consider building an interface for this rather than using many lookups.</summary><ul><li>Why: Lookup fields can clutter tables with data that’s not really relevant to them, which can cause confusion when interpreting them and make it harder to find information relevant to just the specific entity. It can also be confusing where fields are being pulled in from.</li></ul></details>
@@ -224,26 +228,29 @@ You can [add descriptions](https://support.airtable.com/docs/adding-descriptions
 A structured description is a format for writing descriptions so that they are easily human and machine readable. This allows us to have consistency in how we label things so it’s easy to understand, and in future will enable us to build automations that read the descriptions to review things (e.g. highlight areas with unclear ownership, flag when we still have columns that no longer need to be retained). For example:
 
 ```
+This base is for applications and evaluations after May 2023 for internally-run BlueDot Impact courses.
+
 Owner: alice@bluedot.org
 Prefixes:
 - [app] Information from their application
 - [connect] Information relating to AIS Connect
-Description: This base is for applications and evaluations after May 2023 for internally-run BlueDot Impact courses.
 Last reviewed on: 2023-08-07
 Consider deletion on: 2023-09-01
 ```
 
-The format is a series of key-value pairs, each separated by a colon (`:`). The values of pairs may flow onto multiple lines. New pairs must be on a new line. Blank lines are ignored.
+The description comes first, as plain text with no `Description:` label, because it is the part most readers are looking for. After one blank line comes a block of key-value pairs: one pair per line, with a colon (`:`) between the key and its value, in the order shown above. Only the value of `Prefixes` may flow onto more lines. Leave out any pair that does not apply.
 
-Keys:
+The block of pairs is always the last paragraph of the description. Do not start any line of the description text itself with one of the keys below followed by a colon, so that a person or a script can always tell the two apart.
 
+Parts:
+
+- Description: An accurate explanation of the scope and purpose of the entity. If the entity is shared or synced to a third party service (like Bubble), the description should explain what it is shared to and why. Format: free text, which may run to several paragraphs.
 - Owner: The owner of the entity, who is responsible for maintaining it. Inherits from the parent (e.g. table owner defaults to the base owner). Format: a single email, usually at _Organisation_'s domain.
 - Prefixes: A list of common prefixes used in the base, excluding [standard prefixes](#standard-prefixes). Format: Line-separated rows of a dash bullet, square brackets encasing the prefix, and then a description.
-- Description: An accurate explanation of the scope and purpose of the entity. If the entity is shared or synced to a third party service (like Bubble), the description should explain what it is shared to and why. Format: free text.
 - Last reviewed on: When the entity was last looked at and reconsidered by the owner (e.g. description updated and considered still relevant). Format: A date in YYYY-MM-DD format.
-- Consider deletion on: When the entity is likely to no longer be useful and should be reviewed for deletion, in consultation with the entity owner. Format: A date in YYYY-MM-DD format, or not declared (assumed to be never).
+- Consider deletion on: When the entity is likely to no longer be useful and should be reviewed for deletion, in consultation with the entity owner. Format: A date in YYYY-MM-DD format, `Never`, or not declared (assumed to be never). A short reason may follow in brackets, e.g. `Never (used in code)`. Keep this pair last: tools that add it, like our sync service marking the fields our code reads, append it to the end.
 
-The keys that are required and allowed for each type of Airtable infrastructure is explained its corresponding section.
+The parts that are required and allowed for each type of Airtable infrastructure are explained in its corresponding section.
 
 ## Standard prefixes
 
