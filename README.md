@@ -240,6 +240,8 @@ Consider deletion on: 2023-09-01
 
 The description comes first, as plain text with no `Description:` label, because it is the part most readers are looking for. After one blank line comes a block of key-value pairs: one pair per line, with a colon (`:`) between the key and its value, in the order shown above. Only the value of `Prefixes` may flow onto more lines. Leave out any pair that does not apply.
 
+The block of pairs is always the last paragraph of the description. Do not start any line of the description text itself with one of the keys below followed by a colon, so that a person or a script can always tell the two apart.
+
 Parts:
 
 - Description: An accurate explanation of the scope and purpose of the entity. If the entity is shared or synced to a third party service (like Bubble), the description should explain what it is shared to and why. Format: free text, which may run to several paragraphs.
